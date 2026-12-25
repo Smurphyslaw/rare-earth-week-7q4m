@@ -1,0 +1,71 @@
+body.demo{--bg:#0b1730;--panel:#122443;--muted:#b7c8dd;--line:#324a6b;--line-strong:#4e6789;background:radial-gradient(ellipse at 25% 45%,#153564 0%,transparent 54%),var(--bg);background-attachment:fixed;min-height:100svh}
+#atlas{display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
+.demo #stage[data-size]{width:min(55svh,90%,522px);margin:0 auto;transition:none;isolation:isolate}
+#dial{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;transform:translate(-3px,-3px)}
+#dial path{fill:none;stroke:#89a6cf55;stroke-width:2;stroke-linecap:round}
+#dial path.lit{stroke:var(--hit);stroke-dasharray:1;stroke-dashoffset:1;stroke-width:4}
+#dial.ready path.lit{stroke-dashoffset:0}
+#dial.running path.lit{animation:scorearc .42s cubic-bezier(.2,.8,.3,1) calc(.145s * var(--n)) forwards}
+@keyframes scorearc{to{stroke-dashoffset:0}}
+.demo #stage .zoom{display:flex;flex-direction:column;bottom:3%;right:-8%;transform:none}
+.demo .zoom button{background:var(--panel);border:1px solid var(--line-strong);width:42px;height:42px;border-radius:50%}
+#entry{width:min(100%,455px);margin-top:16px}
+#entry:empty,#readout:empty{display:none}
+#entry>div{position:relative}
+#entry .sugg{position:absolute;bottom:100%;width:100%;z-index:10;background:#142745;border:1px solid #5778a7;max-height:185px;overflow-y:auto;box-shadow:0 -6px 24px #050c1e77}
+#entry .oInput{gap:8px}
+.demo #guess{background:#08152c;border:1px solid #7390b5;min-width:0;font-size:17px}
+.demo .chosen #guess{border-color:#f9bd31}
+.demo .chosen .oLock{background:var(--t5);color:var(--bg)}
+#readout{display:flex;gap:10px;align-items:center;font-size:18px;margin-top:12px}
+#readout span{color:var(--t5);font-weight:800}
+.demo .bar{border-bottom:1px solid #a4b7d538}
+.demo .openSheet{border:none;background:transparent;box-shadow:none;gap:16px;padding:0}
+.demo .condition{background:#0b1b36c9;border-color:var(--line);min-height:52px;align-items:center;padding:12px 14px;font-size:17px}
+.demo .condition.yes{background:#103739;border-color:#267d69}
+.demo .condition.no{background:#381f30;border-color:#bc5a55}
+.demo .matrix{grid-template-columns:1fr;gap:8px}
+.demo .ask{font-size:clamp(30px,3.1vw,46px)}
+.demo .condition .namesQ span{font-weight:500;color:#c3d3e8}
+.demo .replay{min-height:44px}
+.demo .openFoot button{min-height:40px}
+.demo .takeaway .tiny{color:#cfdaee}
+.demo .openSheet details{color:var(--muted)}
+@media(min-width:900px){
+body.demo .wrap{width:100%;max-width:1320px;padding:20px 4vw 32px;display:grid;grid-template-columns:1fr minmax(410px,1fr);grid-template-rows:auto 1fr;gap:16px 6vw;align-items:center}
+.demo .wrap>main{grid-row:2;width:100%;grid-column:2;padding-block:8px}
+#atlas{grid-area:2/1}
+}
+@media(max-width:899px){
+body.demo{padding-inline:12px;background-position:0 0}
+body.demo .wrap{gap:12px;display:flex;max-width:550px;padding-top:8px}
+.demo .bar{padding-bottom:6px}
+.demo #stage[data-size]{width:min(30svh,59vw,285px)}
+.demo #stage .zoom{right:-58px;bottom:4px}
+#entry{margin-top:6px}
+.demo .openSheet{gap:8px}
+.demo .condition{min-height:38px;line-height:1.25;font-size:15px;padding:7px 9px}
+.demo .matrix{gap:5px}
+.demo .ask{font-size:25px}
+.demo .openFoot{margin-top:0}
+.demo .countryRow{display:none}
+#readout{margin-top:4px}
+.demo .holder{gap:6px}
+.demo #app .openSheet .tiny{line-height:1.3}
+}
+@media(max-height:715px) and (max-width:899px){.demo #stage[data-size]{width:25svh}.demo .condition{padding:4px 7px;font-size:14px;min-height:34px}.demo .openSheet{gap:6px}.demo .wrap{gap:7px}.demo .ask{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#app{position:relative}
+.flight-number{display:flex;gap:15px;align-items:center;position:absolute;left:0;right:0;top:42%;justify-content:center;color:var(--muted);font-weight:800;letter-spacing:.17em;font-size:12px}
+.flight-number strong{font-size:clamp(50px,6vw,82px);letter-spacing:-.055em;color:var(--t5);font-weight:900;font-stretch:125%;line-height:1}
+.airborne .zoom{opacity:0}
+.demo .zoom{transition:opacity 180ms}
+.demo #atlas{min-height:0}
+.demo .replay{width:100%}
+@media(min-width:900px){
+.demo #readout{min-height:54px;margin-top:16px}
+.demo #atlas{position:sticky;top:12px}
+}
+@media(max-width:899px){.flight-number{top:8%}.demo .openSheet{gap:7px}.demo .holder .countryRow{display:none}}
+@media(max-width:899px){.flight-number{top:calc(9svh + 46px)}}

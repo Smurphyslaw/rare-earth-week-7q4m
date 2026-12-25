@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<script>/* friends' test week: own saves (rare-earth:ft:…), seeded once from the real Classic save, which is only read */
-(()=>{try{const L=localStorage,R='rare-earth'+':';if(L.getItem(R+'ft:seeded'))return;
- const keys=[];for(let i=0;i<L.length;i++){const k=L.key(i);if(k&&k.startsWith(R)&&!/^rare-earth:(ft:|playtest|wm)/.test(k))keys.push(k)}
- for(const k of keys)L.setItem(R+'ft:'+k.slice(R.length),L.getItem(k));
+<script>/* friends' test week: own saves (rare-earth:cb3d:…), seeded once from the real Classic save, which is only read */
+(()=>{try{const L=localStorage,R='rare-earth'+':';if(L.getItem(R+'cb3d:seeded'))return;
+ const keys=[];for(let i=0;i<L.length;i++){const k=L.key(i);if(k&&k.startsWith(R)&&!/^rare-earth:(cb3d:|cb26:|ft:|playtest|wm)/.test(k))keys.push(k)}
+ for(const k of keys)L.setItem(R+'cb3d:'+k.slice(R.length),L.getItem(k));
  let p=null;try{p=JSON.parse(L.getItem(R+'profile'))}catch(e){}
  const hs=p&&p.hist?Object.keys(p.hist).sort():[];
- L.setItem(R+'ft:seeded',JSON.stringify({at:new Date().toISOString(),had:p?1:0,days:hs.length,last:hs[hs.length-1]||null,stamps:p&&p.stamps?Object.keys(p.stamps).length:0,keys:keys.length}))}catch(e){}})();
+ L.setItem(R+'cb3d:seeded',JSON.stringify({at:new Date().toISOString(),had:p?1:0,days:hs.length,last:hs[hs.length-1]||null,stamps:p&&p.stamps?Object.keys(p.stamps).length:0,keys:keys.length}))}catch(e){}})();
 </script>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230D1933%22%2F%3E%3Cpath%20d%3D%22M9.71%2024.5C9.9%2026.4%2011.4%2027.3%2013.6%2027.4%22%20fill%3D%22none%22%20stroke%3D%22%23060E22%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M9.71%2024.5C9.9%2026.4%2011.4%2027.3%2013.6%2027.4%22%20fill%3D%22none%22%20stroke%3D%22%23F5B700%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12.2%2027.3h3.2l.9%201.4h-5z%22%20fill%3D%22%23EDE5D3%22%20stroke%3D%22%23060E22%22%20stroke-width%3D%22.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2213.8%22%20cy%3D%2229.4%22%20rx%3D%226.6%22%20ry%3D%221.7%22%20fill%3D%22%23EDE5D3%22%20stroke%3D%22%23060E22%22%20stroke-width%3D%221.1%22%2F%3E%3Ccircle%20cx%3D%2215.9%22%20cy%3D%2214.9%22%20r%3D%229.4%22%20fill%3D%22%23060E22%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2213.5%22%20r%3D%229.4%22%20fill%3D%22%2317407F%22%2F%3E%3Cpath%20d%3D%22M20.4%2010.6L20.4%2010.8L20.6%2011L20.8%2011L20.8%2010.8L20.8%2010.6L20.8%2010.4L20.8%2010.2L20.8%2010.4L20.6%2010.2L20.6%2010L20.6%209.8L20.4%209.8L20.6%209.8L20.6%209.6L20.4%209.4L20.2%209.6L20.2%209.8L20.2%2010L20.4%2010.2L20.4%2010.4L20.4%2010.6ZM23.8%2013.8L23.8%2014L23.8%2014.2L23.8%2014.4L23.8%2015.4L23.6%2015.8L23.6%2016L23.6%2015.8L23.6%2015.6L23.6%2015.4L23.8%2015.2L23.6%2015.2L23.6%2015.4L23.6%2015.6L23.6%2015.8L23.6%2016L23.4%2016.2L23.4%2016.4L23.4%2016.6L23.4%2016.8L23.2%2016.8L23.2%2017L23.2%2016.8L23.4%2016.8L23.4%2016.6L23.4%2016.4L23.4%2016.2L23.4%2016L23.4%2016.2L23.4%2016L23.6%2016L23.6%2015.8L23.6%2015.6L23.6%2015.4L23.6%2015.2L23.6%2015L23.8%2014.8L23.6%2014.8L23.6%2015L23.6%2014.8L23.6%2014.6L23.6%2014.4L23.6%2014.2L23.6%2014L23.6%2013.8L23.6%2014L23.4%2014L23.4%2014.2L23.2%2014.4L23.2%2014.6L23%2014.8L23%2015L22.8%2015L22.8%2015.2L22.8%2015.4L22.8%2015.6L22.6%2015.8L22.6%2016L22.4%2016.2L22.4%2016L22.4%2015.8L22.4%2015.6L22.4%2015.4L22.4%2015.2L22.4%2015L22.4%2014.8L22.4%2014.6L22.4%2014.4L22.4%2014.2L22.4%2014L22.2%2014L22.2%2013.8L22.2%2013.6L22.2%2013.4L22%2013.4L22%2013.2L21.8%2013.2L21.6%2013.2L21.4%2013L21.2%2013L21.2%2012.8L21%2012.6L20.8%2012.6L20.6%2012.4L20.4%2012.2L20.4%2012L20.2%2011.8L20.2%2012L20.2%2012.2L20.2%2012.4L20.4%2012.6L20.4%2012.8L20.4%2012.6L20.4%2012.8L20.4%2013L20.6%2013L20.8%2013L20.8%2012.8L21%2012.8L21%2013L21%2013.2L21.2%2013.2L21.2%2013.4L21.2%2013.6L21.2%2013.8L21%2013.8L21%2014L20.8%2014L20.8%2014.2L20.6%2014.2L20.4%2014.2L20.2%2014.2L20.2%2014.4L20%2014.4L19.8%2014.4L19.6%2014.4L19.4%2014.4L19.2%2014.4L19.2%2014.6L19.2%2014.4L19%2014.4L19%2014.2L19%2014L19%2013.8L19%2013.6L19%2013.4L19%2013.2L18.8%2013L18.8%2012.8L18.8%2012.6L18.8%2012.4L18.8%2012.2L18.6%2012.2L18.6%2012L18.6%2011.8L18.6%2011.6L18.4%2011.6L18.6%2011.6L18.6%2011.4L18.4%2011.6L18.2%2011.2L18.2%2011.4L18.4%2011.6L18.4%2012L18.4%2012.2L18.4%2012.4L18.6%2012.6L18.6%2012.8L18.4%2013L18.4%2013.2L18.6%2013.2L18.6%2013.4L18.6%2013.6L18.6%2013.8L18.8%2014L18.8%2014.2L19%2014.4L19%2014.6L18.8%2014.6L19%2014.6L19%2014.8L19.2%2014.8L19.4%2014.8L19.6%2014.8L19.8%2014.8L20%2014.8L20%2015L19.8%2015L19.8%2015.2L19.6%2015.4L19.4%2015.6L19.2%2015.8L19.2%2016L18.8%2016.2L18.6%2016.2L18.4%2016.2L18.2%2016.4L18%2016.4L18%2016.6L17.8%2016.6L17.6%2016.6L17.6%2016.8L17.4%2016.8L17.2%2017L17.2%2017.2L17.2%2017.4L17.2%2017.6L17.2%2017.8L17%2018L16.8%2018.2L16.8%2018.4L16.6%2018.4L16.6%2018.6L16.4%2018.6L16.2%2018.6L16%2018.6L15.8%2018.6L15.6%2018.6L15.6%2018.8L15.6%2019L15.6%2019.2L15.4%2019.2L15.2%2019.2L15%2019.2L15%2019.4L14.8%2019.4L15%2019.4L14.8%2019.4L14.8%2019.6L14.6%2019.6L14.4%2019.6L14.4%2019.8L14.2%2019.8L14%2019.8L13.8%2019.8L13.6%2019.8L13.4%2019.8L13.2%2019.8L13%2019.8L13%2019.6L12.8%2019.6L12.6%2019.6L12.6%2019.4L12.6%2019.2L12.6%2019L12.6%2018.8L12.6%2018.6L12.6%2018.4L12.6%2018.2L12.6%2018L12.6%2017.8L12.6%2017.6L12.6%2017.4L12.6%2017.2L12.6%2017L12.6%2016.8L12.8%2016.8L12.8%2016.6L13%2016.6L13%2016.4L13.2%2016.4L13.2%2016.2L13.2%2016L13.4%2016L13.4%2015.8L13.4%2015.6L13.4%2015.4L13.2%2015L13.2%2014.8L13.2%2014.6L13.2%2014.4L13.4%2014.2L13.4%2014L13.6%2014L13.6%2013.8L13.4%2013.8L13.4%2013.6L13.2%2013.6L13%2013.6L13%2013.4L13%2013.2L12.8%2013L12.6%2013L12.4%2013L12.2%2013L12%2013L11.8%2012.8L11.6%2012.8L11.6%2012.6L11.4%2012.6L11.2%2012.6L11%2012.6L11%2012.4L11%2012.2L10.8%2012.2L10.8%2012L10.6%2011.8L10.6%2011.6L10.8%2011.6L10.8%2011.4L10.6%2011.4L10.6%2011.2L10.6%2011L10.6%2010.8L10.6%2010.6L10.6%2010.4L10.8%2010.4L11%2010.2L11.2%2010L11.2%209.8L11.2%209.6L11.4%209.6L11.4%209.4L11.6%209.4L11.8%209.2L12%209.2L12%209L12.2%209L12.4%209L12.6%209L12.8%209L13%208.8L13.2%208.6L13.4%208.6L13.6%208.6L13.8%208.4L14%208.4L14%208.6L14.2%208.6L14.4%208.6L14.6%208.6L14.8%208.6L15%208.8L15.2%208.8L15.4%208.8L15.6%209L15.8%209L15.8%209.2L16%209.2L15.8%209.2L15.8%209.4L15.6%209.4L15.6%209.6L15.8%209.6L16%209.8L16.2%2010L16.2%2010.2L16.4%2010.2L16.4%2010.4L16.6%2010.6L16.8%2010.4L16.8%2010.2L17%2010.2L17.2%2010.4L17.2%2010.6L17.4%2010.6L17.6%2010.8L17.8%2010.8L17.8%2011L18%2011L18.2%2011L18.4%2011L18.4%2011.2L18.6%2011.2L18.6%2011L18.8%2011L18.8%2010.8L18.8%2010.6L19%2010.6L18.8%2010.4L19%2010.4L18.8%2010.4L18.6%2010.4L18.4%2010.4L18.4%2010.2L18.2%2010.2L18%2010L18%209.8L17.8%209.8L18%209.6L17.8%209.6L18%209.6L18.2%209.6L18.2%209.4L18.4%209.6L18.6%209.6L18.8%209.6L19%209.6L19.2%209.8L19.4%2010L19.6%2010L19.6%209.8L19.6%209.6L19.4%209.6L19.4%209.4L19.2%209.4L19.2%209.2L19.2%209L19.4%209L19.2%209L19%209L19%209.2L19.2%209.2L19%209.2L18.8%209.2L18.8%209L18.6%209L18.6%208.8L18.4%209L18.2%209.2L18.2%209.4L18%209.4L18%209.6L17.8%209.4L18%209.4L17.8%209.4L17.6%209.4L17.6%209.2L17.4%209.4L17.6%209.4L17.4%209.6L17.6%209.6L17.6%209.8L17.4%209.6L17.4%209.8L17.2%209.8L17.2%209.6L17.2%209.4L17.2%209.2L17.2%209L17.2%208.8L17%208.8L17%208.6L16.8%208.6L16.8%208.4L16.8%208.2L16.8%208.4L16.8%208.2L16.6%208.2L16.6%208.4L16.6%208.6L16.8%208.8L16.8%209L17%209L17%209.2L17%209L16.8%209L16.8%209.2L16.6%209.2L16.6%209L16.6%208.8L16.4%208.8L16.4%208.6L16.4%208.4L16.2%208.4L16.2%208.2L16%208.2L15.8%208.2L15.6%208L15.4%208L15.4%208.2L15.2%208.2L15%208.2L14.8%208.2L14.8%208.4L14.6%208.4L14.4%208.4L14.2%208.4L14%208.4L14%208.2L13.8%208.2L13.6%208L13.8%208L13.8%207.8L14%207.8L14%207.6L14.2%207.6L14.2%207.4L14.4%207.4L14.6%207.6L14.8%207.6L15%207.8L15%207.6L15.2%207.4L15.2%207.2L15%207.2L15.2%207L15.4%207.2L15.4%207L15.6%207.2L15.8%207.2L16%207.2L16.2%207.2L16.4%207L16.6%207L16.6%207.2L16.8%207L16.8%206.8L17%206.8L17%207L16.8%207L17%207.2L17.2%207.2L17.2%207.4L17.4%207.4L17.6%207.4L17.8%207.4L18%207.2L18%207.4L18.2%207.4L18.2%207.2L18.2%207L18.4%207.2L18.6%207.2L18.6%207L18.4%207L18.2%207L18%207L18%206.8L18%206.6L18.2%206.6L18.4%206.6L18.2%206.4L18.2%206.6L18%206.6L17.8%206.6L17.8%206.8L17.8%207L17.6%207L17.4%207.2L17.4%207L17.2%207.2L17.2%207L17.2%206.8L17.2%206.6L17%206.6L16.8%206.6L16.8%206.4L16.8%206.2L17%206.2L17.2%206.2L17.4%206.2L17.6%206.2L17.8%206L18%206L18.2%206L18.4%206L18.6%206L18.6%206.2L18.8%206.2L18.8%206.4L19%206.4L19.2%206.6L19.2%206.8L18.8%206.6L19%206.8L19%207L19.2%207L19%206.8L19.2%207L19.2%206.8L19.4%206.8L19.4%206.6L19.6%206.8L19.4%206.8L19.6%206.8L19.8%206.8L20%206.8L20.2%206.8L20%206.8L20.2%206.8L20.4%207L20.4%206.8L20.2%206.8L20.2%206.6L20%206.4L20.2%206.4L20.2%206.6L20.4%206.6L20.4%206.8L20.6%206.8L20.6%207L20.6%207.2L20.8%207.2L20.6%207L20.4%206.8L20.2%206.6L20.2%206.4L20.2%206.6L20.4%206.6L20.2%206.4L20.4%206.4L20.2%206.4L20.2%206.2L20.2%206L20%206L20.2%206L20%206L20.2%206L20.2%206.2L20.4%206.2L20.6%206.4L20.4%206.2L20.6%206.2L20.4%206.2L20.6%206.2L20.6%206.4L21.2%207L22%207.8L22.4%208.6L23%209.4L23.4%2010.2L23.6%2011.2L23.8%2012.2L23.8%2013.2ZM13%204.2L12.8%204.2L12.6%204.2L12.6%204.4L12.4%204.4L12.2%204.4L12%204.4L12.2%204.4L12.4%204.4L12.6%204.4L12.8%204.4L13%204.2L13.2%204.2L13.4%204.2L13.6%204.2L13.8%204.2L13.6%204.2L13.4%204.4L13.2%204.4L13.4%204.4L13.2%204.4L13%204.6L12.8%204.6L12.8%204.8L12.6%204.8L12.4%204.8L12.2%204.8L12%204.8L11.8%204.8L11.6%204.8L11.4%204.8L11.2%204.8L11.4%204.8L11.6%204.8L11.8%204.8L11.6%204.8L11.4%205L11.2%205L11.4%205L11.2%205.2L11%205L10.8%205.2L10.8%205L11%205L11.2%205L11%205L10.8%205L10.6%205L10.6%205.2L10.6%205L10.6%205.2L10.4%205.2L10.2%205.2L10%205.2L9.8%205.4L10%205.2L10.2%205.2L10%205.2L9.8%205.4L9.6%205.4L9.6%205.6L9.4%205.6L9.2%205.6L9.2%205.8L10%205.2L11%204.8L11.8%204.4L12.8%204.2ZM6.6%208.4L6.8%208.2L6.8%208L6.8%208.2L6.6%208.4L6.6%208.6L6.6%208.4L6.8%208.4L6.8%208.2L6.8%208.4L6.8%208.6L6.8%208.8L6.6%209L6.8%209L6.6%209.2L6.6%209.4L6.6%209.6L6.8%209.6L6.8%209.8L6.8%2010L6.6%2010.4L6.6%2010.6L6.4%2010.6L6.6%2010.8L6.6%2011L6.6%2010.8L6.6%2011L6.8%2011.2L6.8%2011.4L7%2011.6L7.2%2011.8L7.2%2012L7.2%2012.2L7.4%2012.2L7.2%2012.4L7.2%2012.6L7.2%2012.8L7%2012.8L6.8%2013L6.8%2013.2L6.6%2013.2L6.6%2013.4L6.6%2013.6L6.6%2013.8L6.4%2014L6.4%2014.2L6.4%2014.4L6.2%2014.4L6.2%2014.6L6%2014.6L5.8%2014.6L5.8%2014.8L5.8%2015L5.8%2015.2L5.8%2015.4L5.6%2015.6L5.6%2015.8L5.4%2015.6L5.6%2015.8L5.6%2016L5.6%2016.2L5.6%2016.4L5.6%2016.2L5.6%2016.4L5.6%2016.6L5.6%2016.4L5.6%2016.6L5.6%2016.8L5.6%2016.6L5.8%2016.8L5.8%2017L5.8%2017.2L5.6%2016.4L5.2%2015.4L5.2%2014.6L5.2%2014.4L5.2%2014.2L5.2%2014L5.2%2013.6L5.2%2013.2L5.2%2013L5.2%2012.8L5.2%2012.6L5.2%2012.4L5.4%2011.4L5.6%2010.4L6%209.6L6.4%208.6ZM17.2%204.6L17.2%204.8L17.4%204.8L17.6%204.8L17.4%204.8L17.2%204.8L17.4%204.8L17.6%205L17.4%205L17.2%205L17.4%205L17.2%205L17%205L16.8%205L16.6%205L16.4%205L16.2%205L16%205L16.2%205L16%205L15.8%205L15.6%205L15.6%204.8L15.4%204.8L15.2%204.8L15%204.8L14.8%204.8L14.6%204.8L14.4%204.8L14.2%204.8L14%204.8L13.8%204.8L14%204.8L14%204.6L14.2%204.6L14.4%204.6L14.6%204.4L14.8%204.4L15%204.4L15.2%204.4L15%204.4L15.2%204.4L15.4%204.4L15.6%204.4L15.8%204.4L16%204.4L16.2%204.4L16.4%204.4L16.6%204.4L16.8%204.6L17%204.6L17.2%204.6L17%204.6L17.2%204.6ZM18.2%2018.4L18.2%2018.6L18%2018.8L18%2019L18%2018.8L17.8%2019L17.8%2019.2L17.6%2019.2L17.4%2019.4L17.2%2019.6L17%2019.8L16.8%2019.8L16.6%2019.8L16.4%2019.8L16.4%2019.6L16.6%2019.6L16.6%2019.4L16.6%2019.2L16.8%2019.2L17%2019.2L17%2019L17%2018.8L17.2%2018.8L17.4%2018.8L17.6%2018.8L17.6%2018.6L17.8%2018.6L18%2018.6L18%2018.4L18.2%2018.4ZM9.4%2021.4L9.6%2021.4L9.6%2021.6L9.6%2021.4L9.8%2021.4L9.8%2021.6L9.8%2021.4L9.8%2021.6L10%2021.6L10.2%2021.6L10.2%2021.8L10.4%2021.8L10.6%2021.8L10.8%2022L11%2022L11.2%2022L11.2%2022.2L11.4%2022.2L11.6%2022.2L11.8%2022.2L11.8%2022.4L12%2022.4L12.2%2022.4L12.4%2022.4L12.4%2022.6L12.6%2022.6L12.8%2022.6L13%2022.6L13.2%2022.6L13.4%2022.6L13.2%2022.8L13.4%2022.8L13.6%2022.8L13.4%2022.8L13.2%2022.8L13%2022.8L13.2%2022.8L13.4%2022.8L13.6%2022.8L13.8%2022.8L14%2022.8L14.2%2022.8L13.2%2022.8L12.2%2022.6L11.2%2022.4L10.4%2022L9.6%2021.4Z%22%20fill%3D%22%23EDE5D3%22%2F%3E%3Cpath%20d%3D%22M16.6%2012.4L16.4%2013L16.2%2013L16.2%2013.2L16%2013.2L16%2013.4L16%2013.6L15.8%2013.6L15.6%2013.8L15.4%2013.8L15.4%2013.6L15.2%2013.6L15.2%2013.8L15%2013.8L14.8%2013.8L14.8%2013.6L14.8%2013.8L14.6%2013.6L14.6%2013.4L14.6%2013.2L14.8%2013.2L14.8%2013L15%2013L14.8%2012.8L15%2012.8L14.8%2012.6L15%2012.4L15.2%2012.2L15.4%2012L15.6%2011.8L15.6%2011.6L15.6%2011.4L15.8%2011.4L16.2%2011.8ZM15.6%2011.4L15.6%2011.6L15.6%2011.8L15.4%2012L15.2%2012.2L15%2012.4L14.8%2012.6L15%2012.8L14.8%2012.8L14.8%2012.6L14.6%2012.6L14.4%2012.6L14.4%2012.4L14.4%2012.6L14.2%2012.4L14%2012.4L14%2012.2L13.8%2012.4L13.8%2012.2L13.6%2012L13.4%2012L13.4%2012.2L13.2%2012.2L13%2012.2L13%2012L13%2011.8L13%2011.6L13.2%2011.6L13.4%2011.6L13.6%2011.6L13.8%2011.2L14%2011.2L14.6%2011.2L15.2%2011L15.4%2011.2L15.4%2011.4Z%22%20fill%3D%22%23F5B700%22%2F%3E%3Ccircle%20cx%3D%2214.5%22%20cy%3D%2213.5%22%20r%3D%229.4%22%20fill%3D%22none%22%20stroke%3D%22%23F2ECDF%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M19.29%202.5A12%2012%200%200%201%209.71%2024.5%22%20fill%3D%22none%22%20stroke%3D%22%23060E22%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19.29%202.5A12%2012%200%200%201%209.71%2024.5%22%20fill%3D%22none%22%20stroke%3D%22%23F5B700%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2219.29%22%20cy%3D%222.5%22%20r%3D%221.5%22%20fill%3D%22%23EDE5D3%22%20stroke%3D%22%23060E22%22%20stroke-width%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%229.71%22%20cy%3D%2224.5%22%20r%3D%221.45%22%20fill%3D%22%23EDE5D3%22%20stroke%3D%22%23060E22%22%20stroke-width%3D%22.9%22%2F%3E%3C%2Fsvg%3E">
@@ -1069,7 +1069,7 @@ const now=new Date();
 const pad=n=>String(n).padStart(2,"0");
 const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const TODAY=dkey(now);
-const RE_FT=(()=>{try{return JSON.parse(localStorage.getItem("rare-earth"+":ft:log"))}catch(e){return null}})(),RE_SWITCH=RE_FT&&RE_FT.start||"2000-01-01",RE_LAST=Math.min(42,Math.round((Date.parse(RE_SWITCH)-Date.parse("2026-11-23"))/864e5)),RE_AFTER=TODAY>=RE_SWITCH;
+const RE_FT=(()=>{try{return JSON.parse(localStorage.getItem("rare-earth"+":cb3d:log"))}catch(e){return null}})(),RE_SWITCH=RE_FT&&RE_FT.start||"2000-01-01",RE_LAST=Math.min(42,Math.round((Date.parse(RE_SWITCH)-Date.parse("2026-11-23"))/864e5)),RE_AFTER=TODAY>=RE_SWITCH;
 const PNUM=Math.max(1,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,10,23))/864e5)+1);
 const PER=5, CYCLE=Math.floor(PROMPTS.length/PER);
 function dailySet(n){if(window.LADDER){const D=LADDER.days;return D[((n-1)%D.length+D.length)%D.length].puzzles.map(p=>p.id);}const idx=n-1,cyc=Math.floor(idx/CYCLE),pos=idx%CYCLE;
@@ -1096,9 +1096,9 @@ const tv=i=>`--tc:var(${i==null||i<0?"--miss":TIERS[i].tc});--rf:${i==null||i<0?
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 let COL={};
 function readColors(){COL={land:cssv("--land"),edge:cssv("--edge"),ocean:cssv("--ocean"),dot:cssv("--ocean-dot"),shadow:cssv("--shadow"),paper:cssv("--paper"),ink:cssv("--paper"),lo:cssv("--edge"),miss:cssv("--miss"),t:TIERS.map(t=>cssv(t.tc))}}
-try{if(localStorage.getItem("rare-earth:ft:cb")==="on")document.documentElement.classList.add("cb");}catch(e){}
+try{if(localStorage.getItem("rare-earth:cb3d:cb")==="on")document.documentElement.classList.add("cb");}catch(e){}
 readColors();
-{const t=document.getElementById("cb-toggle");if(t){t.checked=document.documentElement.classList.contains("cb");t.addEventListener("change",()=>{document.documentElement.classList.toggle("cb",t.checked);try{localStorage.setItem("rare-earth:ft:cb",t.checked?"on":"off")}catch(e){}readColors();});}}
+{const t=document.getElementById("cb-toggle");if(t){t.checked=document.documentElement.classList.contains("cb");t.addEventListener("change",()=>{document.documentElement.classList.toggle("cb",t.checked);try{localStorage.setItem("rare-earth:cb3d:cb",t.checked?"on":"off")}catch(e){}readColors();});}}
 function rgba(hex,a){const m=/^#?([0-9a-f]{6})$/i.exec(hex||"");if(!m)return hex;const n=parseInt(m[1],16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
 function countUp(el,to,ms,prefix=""){const from=+(el.dataset.v||0);el.dataset.v=to;if(reduceMotion||from===to){el.textContent=prefix+to.toLocaleString("en-US");return}
   const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=prefix+Math.round(from+(to-from)*(1-Math.pow(1-k,3))).toLocaleString("en-US");if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
@@ -1116,7 +1116,7 @@ const FOLEY={
   close:{from:.072,to:.226,volume:.5,cutoff:1600}
 };
 const SND={on:true,ctx:null,out:null,buffer:null,loading:null,version:0};
-try{SND.on=localStorage.getItem("rare-earth:ft:sound")!=="off";}catch(e){}
+try{SND.on=localStorage.getItem("rare-earth:cb3d:sound")!=="off";}catch(e){}
 async function loadFoley(ctx){
   let recording=$("foley-recording")?.textContent.trim();
   if(!recording){
@@ -1181,7 +1181,7 @@ function renderSound(){const b=$("btn-sound");b.setAttribute("aria-pressed",Stri
 $("btn-sound").addEventListener("click",()=>{
   SND.on=!SND.on;
   SND.version++;
-  try{localStorage.setItem("rare-earth:ft:sound",SND.on?"on":"off");}catch(e){}
+  try{localStorage.setItem("rare-earth:cb3d:sound",SND.on?"on":"off");}catch(e){}
   if(SND.out)SND.out.gain.setTargetAtTime(SND.on?.78:0,SND.ctx.currentTime,.006);
   renderSound();
   if(SND.on)sfx.start();
@@ -1368,7 +1368,7 @@ GL.cv.addEventListener("wheel",e=>{if(!e.ctrlKey&&GL.zoomTo<=1&&e.deltaY>0)retur
 GL.cv.addEventListener("dblclick",()=>zoomBy(1.8));
 
 /* ---------- your record: streak + passport ---------- */
-const PROF_LS="rare-earth:ft:profile";
+const PROF_LS="rare-earth:cb3d:profile";
 let PROF=(()=>{try{const p=JSON.parse(localStorage.getItem(PROF_LS));if(p&&p.hist&&p.stamps)return p}catch(e){}return{hist:{},stamps:{}}})();
 function cleanProfile(p){const out={hist:{},stamps:{}};if(!p||typeof p!=="object")return out;
   for(const [k,v] of Object.entries(p.hist||{}))if(/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==="number"&&v>=0&&v<=5000)out.hist[k]=v;
@@ -1384,12 +1384,12 @@ function saveProfile(){try{localStorage.setItem(PROF_LS,JSON.stringify(PROF))}ca
   renderHud();}
 
 /* ---------- today's progress (this browser) ---------- */
-const LS="rare-earth:ft:v2:"+TODAY;
+const LS="rare-earth:cb3d:v2:"+TODAY;
 function loadLocal(){try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}}
-function saveLocal(){try{if(S.archive){localStorage.setItem("rare-earth:ft:v2:"+dkey(dateOf(S.archive)),JSON.stringify({answers:S.prac,archive:true}));return}if(S.practice)return;localStorage.setItem(LS,JSON.stringify(S.daily))}catch(e){}}
+function saveLocal(){try{if(S.archive){localStorage.setItem("rare-earth:cb3d:v2:"+dkey(dateOf(S.archive)),JSON.stringify({answers:S.prac,archive:true}));return}if(S.practice)return;localStorage.setItem(LS,JSON.stringify(S.daily))}catch(e){}}
 const dateOf=n=>new Date(2026,10,22+n);
 const dateFor=n=>dateOf(n).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});
-function loadAnswers(n){try{return (JSON.parse(localStorage.getItem("rare-earth:ft:v2:"+dkey(dateOf(n))))||{}).answers||{}}catch(e){return{}}}
+function loadAnswers(n){try{return (JSON.parse(localStorage.getItem("rare-earth:cb3d:v2:"+dkey(dateOf(n))))||{}).answers||{}}catch(e){return{}}}
 const modeTag=()=>S.archive?`No. ${S.archive} · `:S.practice?"Practice · ":"";
 function playArchive(n){audio();S.practice=true;S.archive=n;S.set=dailySet(n);S.prac=loadAnswers(n);const i=S.set.findIndex(p=>!S.prac[p]);if(i<0)renderDone();else{S.i=i;renderPlay();sfx.start();}}
 
@@ -1442,13 +1442,13 @@ function renderFoot(){
 $("btn-home").addEventListener("click",()=>renderStart());
 $("help-tiers").replaceChildren(...TIERS.map((t,i)=>h("li",{style:`--tc:var(${t.tc})`},h("i",{class:"dot"}),h("b",null,t.name),h("span",null,`${t.pts} pts${i===0?" · most common":i===5?" · rarest":""}`))));
 function openHelp(){const d=$("help");if(d.open)return;try{d.showModal()}catch(e){d.setAttribute("open","")}}
-function closeHelp(){const d=$("help");try{d.close()}catch(e){d.removeAttribute("open")}try{localStorage.setItem("rare-earth:ft:seen-help-ladder","1")}catch(e){}}
+function closeHelp(){const d=$("help");try{d.close()}catch(e){d.removeAttribute("open")}try{localStorage.setItem("rare-earth:cb3d:seen-help-ladder","1")}catch(e){}}
 $("btn-help").addEventListener("click",openHelp);
 $("help-close").addEventListener("click",closeHelp);
 $("help-go").addEventListener("click",closeHelp);
 $("help").addEventListener("click",e=>{if(e.target===$("help"))closeHelp()});
-$("help").addEventListener("close",()=>{try{localStorage.setItem("rare-earth:ft:seen-help-ladder","1")}catch(e){}});
-setTimeout(()=>{let seen=false;try{seen=!!localStorage.getItem("rare-earth:ft:seen-help-ladder")}catch(e){}if(!seen){$("help").classList.add("first");openHelp();}},600);
+$("help").addEventListener("close",()=>{try{localStorage.setItem("rare-earth:cb3d:seen-help-ladder","1")}catch(e){}});
+setTimeout(()=>{let seen=false;try{seen=!!localStorage.getItem("rare-earth:cb3d:seen-help-ladder")}catch(e){}if(!seen&&location.hash!=="#passport"){$("help").classList.add("first");openHelp();}},600);
 $("help").addEventListener("close",()=>$("help").classList.remove("first"));
 $("btn-passport").addEventListener("click",()=>{if(S.screen==="passport")renderStart();else renderPassport();});
 function pips(set,cur){return h("div",{class:"pips","aria-hidden":"true"},set.map((pid,i)=>{const a=answers()[pid];return h("i",{class:a?"done":i===cur?"now":"",style:a?tv(a.t):""})}));}
@@ -1858,7 +1858,7 @@ renderPlay=function(){
     window.scrollTo({top:Math.max(0,r.top+window.scrollY-12),behavior:reduceMotion?"auto":"smooth"});});}
   let hintsUsed=S.practice?0:((S.daily.hints||{})[q.id]||0);
   const hintBtn=h("button",{type:"button",class:"btn ghost small",id:"hint",onclick:()=>{if(hintsUsed>=PLAN.length)return;hintsUsed++;
-    if(!S.practice){(S.daily.hints??={})[q.id]=hintsUsed;saveLocal();}sfx.lock();try{localStorage.setItem("rare-earth:ft:hinted","1")}catch(e){}drawHints();globeHints(true);showGlobeHint();if(!TOUCH)input.focus({preventScroll:true});}});
+    if(!S.practice){(S.daily.hints??={})[q.id]=hintsUsed;saveLocal();}sfx.lock();try{localStorage.setItem("rare-earth:cb3d:hinted","1")}catch(e){}drawHints();globeHints(true);showGlobeHint();if(!TOUCH)input.focus({preventScroll:true});}});
   const worth=(pts,n)=>Math.round(pts*(1-HC[n])/10)*10;
   // the ladder itself shows what each step is now worth; the button shows what the top would drop to
   function repriceRungs(){document.querySelectorAll(".card .ladder .rung").forEach((rg,j)=>{const num=rg.querySelector(".number"),top=j===q.clues.length-1,v=top?worth(q.clues[j].points,hintsUsed):q.clues[j].points;
@@ -1889,7 +1889,7 @@ renderPlay=function(){
     wrap,
     S.practice?null:h("div",{class:"timer"},track,secs),
     h("div",{class:"answer-row"},h("div",{class:"field"},input,list),lockBtn),err,
-    h("div",{class:"hint-row"},h("p",{class:"hint"},localStorage.getItem("rare-earth:ft:hinted")?"Pick a country, then lock it in.":"Pick a country, then lock it in. Stuck? A hint turns the globe toward the answer."),h("div",{class:"hint-btns"},passBtn,hintBtn)),
+    h("div",{class:"hint-row"},h("p",{class:"hint"},localStorage.getItem("rare-earth:cb3d:hinted")?"Pick a country, then lock it in.":"Pick a country, then lock it in. Stuck? A hint turns the globe toward the answer."),h("div",{class:"hint-btns"},passBtn,hintBtn)),
     PHONE?globeSlot:null,hintList,hintMax));
   layoutRail(wrap);
   setStage("play",false);GL.dim=1;GL.spin=true;GL.speed=.014;GL.colorOf=()=>null;
@@ -2382,7 +2382,7 @@ const fmtVisa=day=>{const [y,m,d]=day.split("-").map(Number);return `${d} ${MON[
 const dayNo=day=>{const [y,m,d]=day.split("-").map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(2026,10,23))/864e5)+1;};
 // when each country was first named: recorded from now on, and found in old day saves for earlier ones
 function visitDates(){const out={};for(const [id,d] of Object.entries(PROF.seen||{}))if(isDay(d))out[id]=d;
-  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("rare-earth:ft:v2:"))continue;const day=k.slice(14);if(!isDay(day))continue;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("rare-earth:cb3d:v2:"))continue;const day=k.slice(14);if(!isDay(day))continue;
     // archive replays are saved by day too, but they never earn stamps, so they stay out of a country's record
     try{const v=JSON.parse(localStorage.getItem(k));if(v.archive)continue;for(const a of Object.values(v.answers||{}))if(a&&a.c&&a.k>=0&&(!out[a.c]||day<out[a.c]))out[a.c]=day;}catch(e){}}
   return out;}
@@ -2587,7 +2587,7 @@ function visaSlot(id,pg,day,at){
   bt.addEventListener("click",()=>{GL.hl=id;GL.hlColor=COL.t[PROF.stamps[id]];GL.hover=null;flyTo(id,900);countrySheet(id,at);});
   return bt;}
 // every day you named a country, from the day saves: date, step reached and points
-function climbsOf(id){const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("rare-earth:ft:v2:"))continue;const day=k.slice(14);if(!isDay(day))continue;
+function climbsOf(id){const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("rare-earth:cb3d:v2:"))continue;const day=k.slice(14);if(!isDay(day))continue;
   try{const v=JSON.parse(localStorage.getItem(k));for(const a of Object.values(v.answers||{}))if(a&&a.c===id&&a.k>=0)out.push({day,t:a.t,pts:a.pts||0});}catch(e){}}
   return out.sort((a,b)=>a.day<b.day?-1:1);}
 // the same step dashes as the results rows: each filled dash in its own step colour (green, blue, orange, gold)

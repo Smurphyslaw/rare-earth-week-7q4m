@@ -1,0 +1,348 @@
+html{scrollbar-gutter:stable}
+.demo{--hit:#ffbd26;--missed:#f5283f;overflow-x:clip}
+/* globe side: the globe never moves, whatever the right side does */
+.demo #atlas{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;row-gap:20px;position:relative}
+#entry,#readout,.tagGhost{grid-row:2;grid-column:1;width:min(100%,470px);min-height:54px;margin:0!important}
+#entry:empty,#readout:empty{display:block;visibility:hidden}
+.demo #stage{grid-row:1;grid-column:1}
+#readout,.tagGhost{display:flex!important;align-items:center;justify-content:center;gap:10px;font-size:19px}
+.tagGhost span,#readout>span{color:var(--t5);font-weight:800}
+#readout .linkBtn{min-height:44px;margin-left:8px}
+#plane{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;display:none}
+/* ring */
+/* always hugs the globe, whatever its size: the globe's edge is 14px inside its box and 3px off centre */
+#dial{transform:none;inset:auto;left:calc(50% - 3px);top:calc(50% - 3px);width:calc((100% - 15px)/.975);height:calc((100% - 15px)/.975);translate:-50% -50%}
+#dial path{fill:none}
+#dial .ticks path{stroke:#a9c0e0;stroke-opacity:.34;stroke-width:1}
+#dial .track{stroke:#a9c0e0;stroke-opacity:.3;stroke-width:3;transition:stroke-opacity .2s,stroke-width .2s}
+#dial .lit{stroke:var(--hit);stroke-width:6;stroke-dasharray:1 1.2;stroke-dashoffset:1.02;stroke-linecap:butt;transition:stroke-dashoffset .46s cubic-bezier(.3,.6,.2,1) var(--wait,0ms),stroke .26s,stroke-width .2s}
+#dial .on .lit{stroke-dashoffset:0}
+#dial .no .lit{stroke:var(--missed)}
+#dial .touch{stroke:transparent;stroke-width:17;pointer-events:stroke}
+#dial .tag circle{fill:#0d1c3b;stroke:#7f99c0;stroke-width:1.5;transition:fill .25s var(--wait,0ms),stroke .25s var(--wait,0ms)}
+#dial .tag text{fill:#dbe5f5;font:800 12.5px Archivo,Arial,sans-serif;text-anchor:middle;transition:fill .2s var(--wait,0ms)}
+#dial .on .tag circle{fill:var(--hit);stroke:var(--hit)}
+#dial .on.no .tag circle{fill:var(--missed);stroke:var(--missed)}
+#dial .on .tag text{fill:#0b1730}
+#dial .on.no .tag text{fill:#fff}
+#dial .hot .track{stroke-opacity:.9;stroke-width:5}
+#dial .hot .lit{stroke-width:9}
+#dial .hot .tag circle{stroke:#fff}
+/* right side */
+#app{position:relative}
+.demo #app .openSheet{padding:0}
+.demo .openSheet{position:relative;z-index:1;animation:none!important}
+.ghost{position:absolute!important;margin:0!important;z-index:2!important;pointer-events:none}
+.plate{position:absolute;box-sizing:border-box;border:1.5px solid;border-radius:8px;z-index:0;pointer-events:none}
+.changing .condition{background:transparent!important;border-color:transparent!important}
+.demo .condition{background:#0d1c39;border-color:#3b5479}
+.demo .condition.yes{background:#10383b;border-color:#2a8a71}
+.demo .condition.no{background:#43162a;border-color:#d53a4c}
+.demo .no .boxMark{background:var(--missed);color:#fff}
+.demo .condition.hot{border-color:#dfe9f8}
+.boxMark.wait{background:transparent!important;color:var(--paper)!important;border:1.5px solid var(--line-strong)!important;font-size:12px!important;transform:none!important}
+.demo .stampIn,.demo .verdict,.demo .verdict strong,.demo .condition .boxMark{animation:none!important}
+.demo .holder{display:flex;flex-direction:column;gap:inherit}
+.demo .holder .countryRow{display:none!important}
+.demo .holder .verdict,.demo .holder .whatif{order:-1;box-sizing:border-box;height:58px;min-height:0;margin:0;display:flex;align-items:center;justify-content:space-between;font-size:clamp(24px,2.5vw,38px)}
+.demo .holder .whatif{font-size:clamp(17px,1.5vw,22px)}
+.demo .ask{box-sizing:border-box;height:58px;display:flex;align-items:center}
+/* the round, as three stops */
+.route3{display:flex;align-items:center;gap:7px;margin:0 auto}
+.route3 i{font:800 12px Archivo,Arial,sans-serif;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #5d779e;color:#b7c8dd;transition:background .4s .5s,color .4s .5s,border-color .4s .5s}
+.route3 i.done{border-color:var(--t5);color:var(--t5)}
+.route3 i.now{background:var(--t5);border-color:var(--t5);color:#0b1730}
+.route3 span{width:44px;height:2px;background:repeating-linear-gradient(90deg,#5d779e 0 4px,transparent 4px 8px);position:relative;overflow:hidden}
+.route3 b{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--t5) 0 4px,transparent 4px 8px);transform:translateX(-100%);transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.route3 .done b{transform:none}
+@media(min-width:900px){
+ body.demo .wrap{max-width:1720px;min-height:100svh;box-sizing:border-box;padding:18px 4vw 26px;grid-template-columns:minmax(0,1.08fr) minmax(400px,1fr);gap:10px 5vw}
+ .demo #atlas{position:sticky;top:0;align-self:start;height:calc(100svh - 118px);margin:0}
+ .demo #stage[data-size]{width:min(68svh,100%,860px)}
+ .demo #stage .zoom{right:-2%;bottom:-1%}
+ /* the title and clues keep their place from question to answer to question */
+ .demo .wrap>main{align-self:start;max-width:680px;padding-top:max(4px,calc((100svh - 118px - 650px)*.46))}
+ .demo .condition{font-size:clamp(16px,1.18vw,20px);min-height:clamp(50px,7svh,74px)}
+ .demo .openSheet{gap:clamp(12px,1.9svh,22px)}
+}
+@media(max-width:899px){
+ .demo #app .openSheet{gap:7px}
+ .route3{display:none}
+ .demo .bar .mark{min-height:44px}
+ .demo #atlas{row-gap:10px}
+ #entry,#readout,.tagGhost{min-height:48px;width:100%}
+ .demo #stage[data-size]{width:min(33svh,66vw,320px)}
+ #dial .tag circle{r:15px}#dial .tag text{font-size:17px}
+ #dial .lit{stroke-width:8}#dial .track{stroke-width:4}
+ .demo .holder .verdict,.demo .holder .whatif,.demo .ask{height:44px;font-size:24px}.demo .holder .whatif{font-size:15px}
+}
+@media(max-height:715px) and (max-width:899px){.demo #stage[data-size]{width:27svh}.demo .holder .verdict,.demo .holder .whatif,.demo .ask{height:38px;font-size:21px}}
+.looks{position:fixed;left:18px;bottom:16px;z-index:30;display:flex;gap:2px;background:#0b1730;border:1px solid #4e6789;border-radius:10px;padding:3px}
+.looks button{font:700 13px Archivo,Arial,sans-serif;color:#dbe5f5;background:none;border:0;border-radius:7px;padding:0 13px;min-height:36px;cursor:pointer}
+.looks button[aria-pressed=true]{background:#ede5d3;color:#0b1730}
+@media(max-width:899px){.looks{position:static;align-self:center;margin:6px auto 14px}.looks button{min-height:40px}}
+/* the art starts below a solid header, and anything written over it sits on its own plate */
+.demo .bar{position:relative;isolation:isolate;border-bottom:0}
+.demo .bar::before{content:"";position:absolute;inset:-40px -100vw 0;background:#0b1730;border-bottom:1px solid #35507a;z-index:-1}
+.demo #readout:not(:empty),.tagGhost{width:auto;min-height:0;height:48px;box-sizing:border-box;padding:0 20px;background:#0b1730;border:1px solid #4e6789;border-radius:12px;align-self:center}
+.demo .zoom button{background:#0b1730}
+
+/* ---------- type: one font, three voices ----------
+   wide  = titles, countries, clues, numbers, buttons
+   label = small capitals
+   text  = running sentences only                                  */
+.demo{--wide:125%}
+.demo button,.demo input,.demo .mark,.demo .ask,.demo .verdict,.demo .verdict *,.demo .whatif,.demo .condition,.demo #readout *,.demo .tagGhost *,.demo .sugg li,.demo #hud-score,.demo #hud-score b,.demo .route3 i,.demo summary,.demo .linkBtn,.demo .scoreRow *,.demo .tip,.demo .tip *{font-family:Archivo,Arial,sans-serif;font-stretch:var(--wide);letter-spacing:-.015em}
+.demo .ask,.demo .verdict b{font-weight:900;letter-spacing:-.035em}
+.demo .matchBtn,.demo #readout strong,.demo .tagGhost strong,.demo .sugg li,.demo #guess,.demo #readout>span,.demo .tagGhost span,.demo #hud-score b,.demo .route3 i,.demo .btn{font-weight:800}
+.demo #guess::placeholder{font-weight:650;color:#93a8c6;opacity:1}
+.demo .condition{font-weight:700;font-size:15.5px}
+.demo .condition .namesQ span,.demo .takeaway .tiny,.demo .openFoot .tiny{font-stretch:100%;letter-spacing:0;font-weight:550;font-size:15px;line-height:1.38;color:#c8d6ea}
+.demo .folio,.demo .takeaway .folio,.demo .scoreRow small{font-stretch:var(--wide);font-weight:800;font-size:11px;letter-spacing:.07em}
+.demo .matchBtn,.demo .sugg li{font-size:14px}
+.demo #readout,.demo .tagGhost{font-size:17px}
+.demo .linkBtn,.demo summary{font-weight:700;font-size:13px}
+.demo .btn{font-size:15px}
+.demo .boxMark{font-stretch:var(--wide);font-weight:800;letter-spacing:0}
+
+/* ---------- ring: colour does the talking; a miss is also thinner ---------- */
+#dial .lit{stroke-width:6.5}
+#dial .on.no .lit{stroke-width:3}
+#dial .hot .lit{stroke-width:9}#dial .on.no.hot .lit{stroke-width:5}
+/* marks on the clues are drawn, not typed */
+.demo .yes .boxMark:not(.wait),.demo .no .boxMark:not(.wait){font-size:0!important;transform:none!important;background-repeat:no-repeat!important;background-position:center!important;background-size:62%!important}
+.demo .yes .boxMark:not(.wait){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.6l4.1 4L16 6' fill='none' stroke='%230b1730' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.demo .no .boxMark:not(.wait){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 5.5l9 9m0-9l-9 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.demo .verdict b{color:var(--paper)}
+
+/* ---------- scoring ---------- */
+.demo #app .scoreRow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:14px 0 2px;border:0;border-top:1px solid #35507a;background:none}
+.demo #app .scoreRow>div{display:flex;align-items:center;gap:11px;border:0;padding:0 0 0 14px;min-width:0;opacity:1}
+.demo #app .scoreRow>div:first-child{padding-left:0}
+.demo #app .scoreRow>div+div{border-left:1px solid #2b4268}
+.demo .scoreRow svg{width:34px;height:34px;flex:none}
+.demo .scoreRow path{fill:none;stroke:#3a557f;stroke-width:4.2;stroke-linecap:butt}
+.demo .scoreRow path.full{stroke:#ffbd26}
+.demo .scoreRow span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.demo .scoreRow b{font-weight:900;font-size:18px;line-height:1;color:var(--paper);letter-spacing:-.03em}
+.demo .scoreRow .top b{color:#ffbd26}
+.demo .scoreRow small{color:#a9bcd8;font-size:9.5px;line-height:1;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:899px){
+ .demo .condition{font-size:13.5px}.demo .condition .namesQ span,.demo .takeaway .tiny,.demo .openFoot .tiny{font-size:13.5px;line-height:1.32}
+ .demo #app .scoreRow{padding-top:10px}.demo #app .scoreRow>div{flex-direction:column;align-items:center;gap:6px;padding:0;text-align:center}.demo .scoreRow span{align-items:center}
+ .demo .scoreRow svg{width:28px;height:28px}.demo .scoreRow b{font-size:15px}.demo .scoreRow small{font-size:9px;letter-spacing:.02em}
+ .demo .ask,.demo .holder .verdict{font-size:22px}
+}
+.demo #guess{font-family:Archivo,Arial,sans-serif!important;font-stretch:125%!important;font-size:16px!important}
+.demo #hud-score{font-weight:700}.demo .help-btn{font-weight:800!important;font-size:16px}
+@media(min-width:900px){.demo #app .scoreRow{grid-template-columns:.92fr 1fr 1fr 1fr}.demo #app .scoreRow>div{gap:9px;padding-left:12px}.demo #app .scoreRow>div:first-child{padding-left:0}.demo .scoreRow small{font-size:9px;letter-spacing:.02em}}
+/* letter, tick and cross take exactly the same room, so a clue never re-wraps between screens */
+.demo .condition{line-height:1.25!important;border-width:1.5px!important}
+.demo .condition .boxMark,.demo .condition .boxMark.wait{box-sizing:border-box!important;flex:0 0 24px!important;width:24px!important;height:24px!important;min-width:24px!important;margin:0!important;display:grid;place-items:center;line-height:1}
+@media(max-width:899px){.demo .condition .boxMark,.demo .condition .boxMark.wait{flex-basis:21px!important;width:21px!important;min-width:21px!important;height:21px!important}}
+/* same size on the question and the answer, whatever older rules say */
+.demo #app .condition{font-size:15.5px!important}
+.demo #app .condition .namesQ span{font-size:15px!important}
+@media(min-width:1500px) and (min-height:900px){.demo #app .condition{font-size:18px!important}.demo #app .condition .namesQ span{font-size:16.5px!important}}
+@media(max-width:899px){.demo #app .condition{font-size:13.5px!important}.demo #app .condition .namesQ span{font-size:13.5px!important}}
+
+.demo #entry .oLock:disabled{opacity:1;background:#8594ab;color:#0d1b34}
+/* Keep the field note in view before the optional comparison. */
+@media(max-width:899px){
+ body[data-mode="reveal"] .openSheet > :is(.folio:first-child,.holder,.takeaway){order:-2}
+ body[data-mode="reveal"] .openSheet > .replay{order:-1;min-height:44px}
+}
+@media(max-width:899px) and (max-height:760px){
+ body[data-mode="reveal"] .openSheet > .takeaway{order:0}
+}
+@media(max-width:899px) and (max-height:760px){body.demo[data-mode="reveal"] #app .openSheet > .takeaway{order:0}}
+@media(max-width:899px) and (max-height:760px){body.demo[data-mode="reveal"] #app .openSheet{gap:4px}}
+
+#dial .on .lit{transition:stroke-width .2s}
+.studio #entry,.studio #readout,.studio .zoom,.studio #hud-score,.studio .route3,.studio #btn-help{display:none!important}
+body.studio #app{align-self:center;padding-top:0}
+.bench{max-width:490px;margin:0 auto;color:#f3ebda}
+.bench h1{font-size:clamp(32px,4.4vw,70px);letter-spacing:-.055em;margin:8px 0;line-height:1}
+.bench p,.bench .listen{font-size:16px;line-height:1.45;color:#becfe5}
+.bench button{cursor:pointer;color:inherit;border:1px solid #486288;border-radius:12px;background:#0c1c38;font:inherit}
+.bench .listen{display:block;width:100%;text-align:left;position:relative;padding:17px 46px 17px 20px;margin:12px 0}
+.bench b{display:block;color:#f5edde;font-size:21px}
+.bench span{position:absolute;top:39%;right:20px;color:#ffbd26}
+.bench .scores{display:flex;gap:8px;margin:20px 0}
+.bench .scores button{padding:10px 21px;font-weight:700}
+.bench button[aria-pressed=true]{border-color:#ffc134;background:#193258;color:#ffd468}
+.bench a{display:inline-block;color:#f3ebda;margin-top:14px;font-weight:700}
+@media(max-width:899px){.bench p,.bench .listen{font-size:14px}.bench p{margin:8px 0}.bench .scores{margin:10px 0}.bench .listen{padding:10px 34px 10px 12px;margin:8px 0}.bench b{font-size:17px}.bench a{margin-top:6px}.studio .bar .mark{pointer-events:none}}
+#hud-score b,#auditionPoints{display:inline-block;font-variant-numeric:tabular-nums}#auditionPoints{color:#ffbf29}.bench button:active{transform:scale(.98)}.bench button{transition:transform .12s,background .15s}.bench .scores button{padding:10px 14px}.bench h1{font-variant-numeric:tabular-nums}
+#dial .lit{transform-origin:200px 200px}
+.wideIntro{box-sizing:border-box;width:min(440px,92vw);padding:28px;border-radius:20px;background:#101f3a;color:#f6eedb;border:1px solid #486083;font-family:Archivo,Arial,sans-serif}
+.wideIntro::backdrop{background:#061127ec}
+.wideIntro h2{font-size:36px;line-height:1;margin:22px 0}.wideIntro p{line-height:1.5;color:#cfdbed}
+.wideIntro button{display:block;margin:14px auto 0}.wideIntro .btn{width:100%}
+.wideTime{float:right;font-variant-numeric:tabular-nums;font-size:15px}
+.route3 span{width:28px}
+.demo #app .openSheet,.demo #app .condition:not(.yes):not(.no){background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.demo #app .condition{display:flex;align-items:center;gap:10px;padding-right:2px!important}
+.demo #app .condition>span:nth-child(2){flex:1;min-width:0}
+.clueInfo{margin-left:auto;display:grid;place-items:center;min-width:42px;min-height:42px;background:none;border:none;color:#a8bfd9;cursor:pointer;align-self:center;padding:0}
+.clueInfo:hover,.clueInfo:focus-visible{color:#ffcd55}
+.clueHelp h2{font-size:25px;line-height:1.17}
+.demo #app .questionClock{position:relative;display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;gap:12px}
+.questionClock .wideTime{float:none;display:flex;align-items:center;gap:10px;color:#ffcb4f;text-transform:none;letter-spacing:0}
+.wideTime .seconds{font-size:30px;line-height:1.1;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wideTime .seconds:before{content:'TIME LEFT';font-size:10px;letter-spacing:.08em;color:#d1dded;vertical-align:middle;margin-right:9px}
+.wideTime .rail{position:absolute;bottom:0;left:0;width:100%;height:4px;border-radius:5px;background:#394a62;overflow:hidden}
+.wideTime .rail:after{content:'';display:block;background:currentColor;height:100%;transform-origin:left;transform:scaleX(var(--remaining));transition:transform .1s linear}
+@media(max-width:899px){.demo #app .condition{gap:7px;padding-block:3px!important}.wideTime .seconds{font-size:25px}.demo #app .questionClock{padding-bottom:7px}.demo #app .openSheet{gap:6px}.demo .ask{height:35px}}
+@media(max-width:365px){.wideTime .seconds:before{display:none}}
+@media(prefers-reduced-motion:reduce){.wideTime .rail:after{transition:none}}
+.demo #app .questionClock .wideTime .rail{inset:auto 0 0 0!important;width:100%;height:4px;margin:0;display:block;position:absolute}
+.demo #app .questionClock{padding-bottom:10px!important}
+.boarding .route3,.boarding #hud-score,.boarding #entry,.boarding #readout,.boarding #dial,.boarding .zoom,.boarding #btn-help{display:none!important}
+.chartRoutes{display:none;pointer-events:none;position:absolute;width:152%;height:140%;overflow:visible;top:50%;left:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,#000 68%,transparent 96%)}
+.boarding .chartRoutes{display:block}
+.boarding #atlas{isolation:isolate}
+.boarding #stage{z-index:1}
+.boarding #app{align-self:center;padding-top:0!important}
+.departure{width:min(100%,490px);margin:auto;color:#f4ecd9;font-family:Archivo,Arial,sans-serif}
+.ticketLine{display:flex;justify-content:space-between;color:#ffc646;letter-spacing:.14em;font-size:12px;font-weight:850;align-items:center}
+.departure h1{font-size:clamp(40px,4.3vw,74px);font-weight:900;line-height:1.02;letter-spacing:-.055em;margin:26px 0 18px}
+.departure h1 em{font-family:Georgia,serif;font-size:1.23em;color:#ffc648}
+.departure p{font-size:18px;color:#c8d9ed;line-height:1.42;margin:12px 0}
+.routePaper,.switches,.stops{display:flex;align-items:center;justify-content:space-between}
+.routePaper{margin:32px 0;color:#e9e3d5;font-variant-numeric:tabular-nums;font-size:13px;font-weight:bold;gap:10px}
+.routePaper i{height:1px;border-bottom:1px dashed #88a4c3;flex:1}
+.takeoff{width:100%;display:flex;justify-content:space-between;align-items:center!important;background:#ffbf2e!important;padding:16px 24px!important;font-weight:850!important;color:#08182e!important}
+.takeoff span{font-size:26px;line-height:1}
+.switches{margin:13px 0;gap:8px}
+.switches button{flex:1;border:1px solid #526986;border-radius:9px;background:#0b1b36;color:#b8cce1;padding:12px;cursor:pointer;font-weight:bold}
+.switches button[aria-pressed=true]{color:#fff1cc;border-color:#efb93e;background:#203355}
+.departure .rule,.departure .trial{font-size:14px}
+.journey{padding:16px;background:#112746;border:1px solid #587089;border-radius:12px;order:-1}
+.stops{margin-top:16px;text-align:center;font-size:14px}.stops>div{display:grid;justify-items:center;gap:6px}.stops img{width:30px}
+.finalCall .seconds{animation:call 1s ease-out infinite}
+@keyframes call{0%{transform:translateY(-2px)}35%,100%{transform:none}}
+@media(max-width:899px){
+.boarding #stage[data-size]{width:min(34svh,65vw,320px)}
+.boarding .chartRoutes{width:145%;height:143%;mask-image:linear-gradient(#000 70%,transparent 96%)}
+.boarding #atlas{margin:10px 0 18px}
+.departure h1{font-size:clamp(31px,9vw,44px);margin:13px 0;line-height:1.04}
+.departure h1 br{display:none}.departure h1 em:before{content:" "}
+.departure p{font-size:15px}.routePaper{margin:15px 0}
+.ticketLine{font-size:10px}.departure .rule{font-size:13px}
+.boarding .wrap{overflow:clip}
+}
+@media(prefers-reduced-motion:reduce){.finalCall .seconds{animation:none}.aircraft{display:none}}
+#dial .join{pointer-events:none;stroke:var(--hit);stroke-width:6.5;stroke-linecap:butt;stroke-dasharray:1 1.1;stroke-dashoffset:1.02}
+#dial.complete .join{stroke-dashoffset:0;transition:stroke-dashoffset .24s cubic-bezier(.2,.7,.2,1)}
+.boarding .departure:focus{outline:none}
+.boarding .bar{z-index:4}
+@media(max-width:899px){.departure h1 br{display:block}.departure h1 em:before{content:none}.boarding .chartRoutes{mask-image:linear-gradient(transparent 5%,black 22%,black 75%,transparent 95%)}}
+@media(prefers-reduced-motion:reduce){#dial.complete .join{transition:none}}
+
+#art{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.boarding .bar:before,.trial,.routePaper,body>canvas#unused{display:none!important}
+.demo .wrap{position:relative;z-index:2}
+.boarding .departure{max-width:520px}
+.departure p{line-height:1.52;max-width:410px}
+.departure h1{font-size:clamp(39px,4.1vw,72px);line-height:1.06;letter-spacing:-.05em;margin:26px 0}
+.departure .takeoff{margin-top:36px}
+.departure .rule{text-align:center;margin:20px auto 0;letter-spacing:.03em}
+.switches button{background:#07132e88}
+.ticketLine{font-size:13px}
+
+.seal,.jumbo{display:none}
+#art:after{content:'';position:absolute;inset:0;background:url(paper.webp);opacity:.16;mix-blend-mode:soft-light;background-size:460px}
+#art{background:radial-gradient(ellipse at 23% 38%,var(--a),transparent 62%),linear-gradient(120deg,var(--b) 25%,var(--c) 96%)}
+#art:after{opacity:.45;mix-blend-mode:soft-light}
+.seal,.visa{display:block;position:absolute;width:24vw;opacity:.5;filter:url(#ink);color:var(--stamp);font-family:Archivo,Arial}
+.s0{left:-6vw;bottom:-8vw;transform:rotate(19deg)}
+.s2{right:-13.5vw;bottom:-2vw;transform:rotate(-31deg)}
+.visa{top:-5.7vw;left:32vw;width:23vw;transform:rotate(-16deg);color:var(--visa);opacity:.47}
+.departure h1{color:#fff1d8}.departure em{color:var(--accent)!important;margin-left:.075em}
+.departure p{color:var(--pale)}.ticketLine{color:var(--accent)}
+.departure .takeoff{background:var(--accent)!important;border-color:transparent!important;font-size:19px}
+.switches button{background:#03183255;color:var(--pale);border-color:#bfd8f850;font-size:15px}
+.switches button[aria-pressed=true]{border-color:var(--accent);color:#fff4df;background:#ffffff0b}
+@media(max-width:899px){
+.departure h1{font-size:32px;margin:16px 0}.departure p{font-size:15px}.departure .takeoff{margin-top:20px}.ticketLine{font-size:11px}
+.visa{width:58vw;left:65vw;top:15vh;transform:rotate(23deg);opacity:.55}
+.s0{width:58vw;left:-34vw;bottom:56vh;transform:rotate(-24deg)}
+.s2{width:58vw;right:-29vw;bottom:-18vw;opacity:.38}
+.switches button{font-size:14px}
+}
+@media(min-width:900px){.s2{right:-12vw;bottom:-9vw}.visa{top:-5vw;left:31vw}.s0{bottom:-7.5vw}}
+@media(max-width:899px){.s2{bottom:-30vw;right:-21vw}.visa{left:69vw;top:12.5vh}}
+body.demo{--a:#255491;--b:#15366c;--c:#091d42;--stamp:#9bcaff;--visa:#c9dafa;--accent:#ffca50;--pale:#d1e4fc}
+#sky{z-index:0!important;mix-blend-mode:screen;opacity:.38}
+.boarding #sky{display:none!important}
+#stage{filter:drop-shadow(0 8px 15px #05153235)}
+.demo #art:after{opacity:.27}
+.demo .bar:before{display:none}
+body:not(.boarding) #art svg{opacity:.16}
+.demo .departure .ticketLine{text-transform:uppercase}
+.demo .departure .wmPast,.demo .departure .ftFoot{margin-top:12px;padding:8px 0;background:none}
+.demo .departure p.tiny,.demo .departure .tiny{font-size:13px;line-height:1.4;margin:4px 0}
+.demo .departure .rule{font-size:14px;margin:12px auto}
+.boarding #btn-help{display:block!important}
+.demo .departure .wmPast>.folio:only-of-type:first-child:nth-last-child(2){display:none}
+.demo .departure h1{font-size:clamp(38px,4vw,68px);margin:17px 0}
+.demo .departure .takeoff{margin-top:22px}
+.demo .departure .switches button{font-family:Archivo,Arial}
+.demo .noteOpen .tiny,.demo .noteOpen .folio{color:#102448!important}
+.demo[data-mode=results] .route3{visibility:hidden}
+.demo[data-mode=results] .openSheet{gap:11px}
+.demo .condition .flagsQ{min-width:0}
+@media(max-width:899px){.demo .departure h1{font-size:31px;margin:10px 0}.demo .departure .takeoff{margin-top:12px}.demo .departure .switches{margin:9px 0}.demo .departure .switches button{font-size:13px}.boarding #stage[data-size]{width:min(29svh,60vw)}.boarding #atlas{margin:0 auto 10px;width:100%}.demo .departure p{font-size:14px}}
+@media(min-width:900px){.demo .departure{padding-bottom:10px}.demo .wrap #app{min-width:0}}
+
+/* ---------- three-day test ---------- */
+/* laptops: Next question sits right under the answer, like on phones */
+@media(min-width:900px){
+ body[data-mode="reveal"] .openSheet > :is(.folio:first-child,.holder,.takeaway){order:-2}
+ body[data-mode="reveal"] .openSheet > .replay{order:-1}
+}
+/* short phones: the reason stays above the button */
+@media(max-width:899px) and (max-height:760px){
+ body.demo[data-mode="reveal"] #app .openSheet > .takeaway{order:-2}
+ body.demo[data-mode="reveal"] #app .openSheet > .folio:first-child{display:none}
+ .demo .clueInfo{min-height:36px}
+ .demo #app .condition{min-height:40px}
+ .demo[data-mode="reveal"] #stage[data-size],.demo[data-mode="play"] #stage[data-size]{width:25svh}
+}
+@media(max-width:899px){
+ body.typing .bar,body.typing .ask,body.typing .scoreRow{display:none!important}
+ body.typing #stage{position:absolute;opacity:0;pointer-events:none}
+ body.typing #atlas{row-gap:0;margin:0}
+ body.typing #entry{margin-top:4px}
+ body.typing #entry .sugg:not([hidden]){position:static;display:flex;flex-direction:row;gap:4px;max-height:none;overflow:auto hidden;margin-top:6px;padding:3px;box-shadow:none}
+ body.typing #entry .sugg li{flex:none;white-space:nowrap;min-height:38px;padding:5px 11px}
+}
+.demo #app .earned{font-size:15px;color:#d1e4fc;margin:2px 0 0;font-weight:650}
+.nextFlight{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-block:1px solid #486288;padding:11px 0;color:#d1e4fc;font:650 15px Archivo,Arial,sans-serif}
+.nextFlight b{font-stretch:125%;font-weight:900;font-size:22px;color:#ffca50;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.nextFlight .btn{width:100%}.nextFlight p{margin:0}
+@media(max-width:899px){
+ body.typing #entry{min-height:106px} /* room kept for suggestions, so the clues never jump */
+ body.typing .openFoot .tiny{visibility:hidden}
+ .demo[data-mode=results] #atlas :is(#entry,#readout):empty{display:none}
+}
+@media(max-width:899px){
+ body.typing #entry{min-height:96px}
+ body.typing #entry .sugg:not([hidden]){margin-top:4px;padding:2px}
+ body.typing #entry .sugg li{min-height:32px;padding:2px 10px}
+ body.demo.typing .clueInfo{min-height:30px}
+ body.demo.typing #app .condition{min-height:36px}
+ body.demo.typing #app .matrix{gap:4px}
+ body.demo.typing #app .questionClock{padding-bottom:7px!important}
+}
+/* smallest iPhones */
+@media(max-width:899px) and (max-height:600px){
+ .demo:is([data-mode="reveal"],[data-mode="play"]) #stage[data-size]{width:17svh}
+ .demo #app .condition{min-height:36px}.demo .clueInfo{min-height:30px}.demo #app .matrix{gap:4px}
+ .demo[data-mode="reveal"] #readout:not(:empty){height:38px;min-height:0;font-size:15px;margin-top:0}
+ .demo[data-mode="reveal"] #atlas{row-gap:7px}
+ .demo[data-mode="reveal"] #entry{min-height:0;height:38px;margin:0!important}
+}
+@media(max-width:899px) and (max-height:600px){body[data-mode="reveal"] #app .openSheet > .replay{padding-block:9px;min-height:44px}}
+@media(max-width:899px){.demo[data-mode=results] #atlas > :is(#entry,#readout){display:none!important}}
