@@ -1,0 +1,64 @@
+
+.inLadder #hud-score b:not(.ladPts){display:none}
+.inLadder #dial .ladRest :is(.lit,.join){visibility:hidden}
+.demo .ladNote{margin:14px 0 0!important;font:450 14px/1.4 Archivo,Arial,sans-serif!important;color:var(--ink2)}
+.demo .ladFail{color:var(--ink1)!important}
+.demo .takeoff.btn:disabled{opacity:1;cursor:default}.demo .takeoff.btn:disabled span{visibility:hidden}
+.demo .ladder4 .condition.step{position:relative;display:flex;align-items:center}
+.demo :is(#app,.ladHelp) .ladder4 .condition.step .boxMark{--m:28px;box-sizing:border-box;position:relative;z-index:1;flex:0 0 var(--m)!important;width:var(--m)!important;height:var(--m)!important;min-width:var(--m)!important;display:grid;place-items:center;border:2px solid var(--rim,var(--ink))!important;border-radius:50%;background:var(--fill,transparent)!important;transition:background .25s,border-color .25s}
+.demo .ladder4 .step .boxMark::before{content:attr(data-n);position:static!important;-webkit-mask:none!important;mask:none!important;background:none!important;border-radius:0;font:700 14.5px/1 Archivo,Arial,sans-serif;font-stretch:100%;letter-spacing:0;color:var(--ink1);transition:color .25s}
+.demo .ladder4 .step .boxMark::after{content:none!important}
+.demo .ladder4 .step::before,.demo .ladder4 .step::after{content:'';position:absolute;left:13px;width:2px;background:#c5d8f54d}
+.demo .ladder4 .step::before{top:-1px;bottom:calc(50% + 17px)}.demo .ladder4 .step::after{top:calc(50% + 17px);bottom:0}
+.demo .ladder4 .step:first-child::before,.demo .ladder4 .step:last-child::after{content:none}
+.demo .ladder4 .step.yes .boxMark:not(.wait){--fill:var(--ink)}.demo .ladder4 .step.yes .boxMark:not(.wait)::before{color:#081126}
+.demo .ladder4 .step.no .boxMark:not(.wait){--fill:var(--missed)}.demo .ladder4 .step.no .boxMark:not(.wait)::before{content:'×';font-size:21px;font-weight:600;color:#fff}
+.demo .ladder4 .step.rest .boxMark,.demo .ladder4 .step.no .boxMark.wait,.demo .ladder4 .step.yes .boxMark.wait{--rim:#7f96ba}
+.demo .ladder4 .stepClue{flex:1;min-width:0;text-align:left}
+.demo #app .ladder4 .inkPts{flex:none;margin:0 5px 0 10px;order:0}
+.demo #app .ladder4 .step:is(.no,.rest) .inkPts,.demo #app .ladder4 .step:has(.wait) .inkPts{color:#8ea3c4!important}
+.demo #app .ladder4 .step.no{color:var(--ink1)!important}
+.demo #app .ladder4 .step.rest:not(:has(.wait)){color:#93a8ca}
+.demo #app .ladTools{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+.demo .ladHint{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 17px;border:1px solid #c5d8f53d;border-radius:999px;background:none;color:var(--ink1);font:500 15px Archivo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.demo .ladHint b{font-weight:600}.demo .ladHint span{color:var(--ink2);font-weight:450}.demo .ladHint:hover{border-color:var(--gold)}.demo .ladHint[hidden]{display:none}
+.demo #app .ladPass{margin-left:auto;min-width:44px;text-align:right;padding-inline:14px 0}
+.ladTip{padding:10px 0 0}.ladTip p{margin:0;font:450 var(--say)/1.4 Archivo,Arial,sans-serif;color:#d5e0f1}.ladTip b{font-weight:600;color:var(--gold);margin-right:9px}
+.ladTip .wins{margin-top:9px}
+.demo #app .ladFoot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:4px}
+.demo #app .ladBack{padding:0;margin-left:auto;text-align:right;white-space:nowrap;text-decoration:underline;text-decoration-color:#c5d8f566;text-underline-offset:5px;color:var(--ink1)}
+.demo #app .ladFact{margin:14px 0 4px;font:450 15px/1.45 Archivo,Arial,sans-serif;color:#c4d3ea}.ladFact b{font-weight:600;color:var(--ink1);margin-right:7px}
+.demo #app .rqNote.ladFact{margin:0;font-size:14.5px;line-height:1.4}
+.demo #app .noteOpen .linkBtn{padding:0;color:var(--gold)}
+.demo .rqClues.ladList li.yes::before{background:var(--ink)}.demo .rqClues.ladList li.rest{color:#a9bcda}
+.demo .eaClues.ladList{list-style:decimal;padding-left:20px}
+.demo .ladFinish .rowsBox .row{min-height:52px}
+.demo .ladPast summary{min-height:52px;display:flex;align-items:center;gap:14px;list-style:none;cursor:pointer;text-decoration:none;font:500 16px Archivo,Arial,sans-serif;color:var(--ink1)}
+.demo .ladPast summary::-webkit-details-marker{display:none}.demo .ladPast summary b{font-weight:560}.demo .ladPast summary span{margin-left:auto;font-size:15px;font-weight:480;color:var(--ink2)}
+.demo .ladPast summary::after{content:'';width:7px;height:7px;border:solid #9db4d8;border-width:0 1.7px 1.7px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none;margin-left:-3px;transition:transform .2s}
+.demo .ladPast[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}.demo .ladPast summary:hover b{color:var(--gold)}
+.demo .ladPast .rowsBox{margin-top:0}.demo .rowsBox>.row:has(+.ladPast){border-bottom:1px solid var(--ink-line)}
+.demo .ladLeave{width:min(92vw,420px)}.demo .ladLeave h2,.demo .ladLeave .sub{margin:0 0 10px}.demo .ladLeave .openFoot{margin-top:20px}.demo .ladLeave .linkBtn{min-width:84px}
+.demo .ladHelp .ladder4 .inkPts{display:inline-block;color:var(--ink);border:2px solid currentColor;outline:1px solid currentColor;outline-offset:2px;border-radius:5px;font:850 14px/1 Archivo,Arial,sans-serif;font-stretch:115%;letter-spacing:-.02em;transform:rotate(-3deg);padding:3px 6px;margin:0 5px 0 8px}
+.demo .ladHelp .ladder4 .step:is(.no,.rest) .inkPts{color:#8ea3c4}
+.demo .ladHelp>*{flex:none}
+.inLadder #app .ghost>.folio:first-child{font:500 15px Archivo,Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink2)}
+.inLadder #app .ghost>.replay{border:0;border-radius:14px;min-height:54px;margin:20px 0 4px;background:var(--gold);color:#0a1938;font:600 17px Archivo,Arial,sans-serif}
+.ladShort{display:none!important}
+body.typing .ladFoot{display:none!important}
+@media(max-width:899px){
+ .inLadder #app .ghost>.replay{min-height:52px;margin:13px 0 6px}
+ .ladWide{display:none!important}.ladShort{display:block!important}
+ .demo #app .questionClock .ladShort{font:500 14px Archivo,Arial,sans-serif;color:var(--ink2)}
+ .demo :is(#app,.ladHelp) .ladder4 .condition.step .boxMark{--m:26px}.demo .ladder4 .step::before,.demo .ladder4 .step::after{left:12px}
+ .demo .ladder4 .step::before{bottom:calc(50% + 16px)}.demo .ladder4 .step::after{top:calc(50% + 16px)}
+ .demo #app .ladder4 .inkPts{font-size:14px!important;margin-left:6px}
+ .demo #app .ladTools{padding-top:9px}
+}
+@media(max-width:899px) and (min-width:560px) and (max-height:500px){
+ .inLadder.demo .holder :is(.verdict,.whatif){height:64px!important}
+ .inLadder.demo #app .ladder4 .condition.step{min-height:36px}
+ .inLadder.demo #app .takeaway{padding-top:6px!important}
+}
+@media(max-width:899px) and (min-width:560px){.demo.boarding #app{align-self:stretch}}
+.demo #app .bp .rqClues.ladList li.rest{color:#56658a!important}.demo .bp .rqClues.ladList li.yes::before{background:#12264d!important}.demo #app .bp .rqNote.ladFact{color:#33456b!important}.demo #app .bp .rqNote.ladFact b{color:#12264d}

@@ -55,7 +55,6 @@ body.demo .wrap{gap:12px;display:flex;max-width:550px;padding-top:8px}
 }
 @media(max-height:715px) and (max-width:899px){.demo #stage[data-size]{width:25svh}.demo .condition{padding:4px 7px;font-size:14px;min-height:34px}.demo .openSheet{gap:6px}.demo .wrap{gap:7px}.demo .ask{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
 #app{position:relative}
 .flight-number{display:flex;gap:15px;align-items:center;position:absolute;left:0;right:0;top:42%;justify-content:center;color:var(--muted);font-weight:800;letter-spacing:.17em;font-size:12px}
 .flight-number strong{font-size:clamp(50px,6vw,82px);letter-spacing:-.055em;color:var(--t5);font-weight:900;font-stretch:125%;line-height:1}
