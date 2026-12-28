@@ -85,7 +85,7 @@ body.typing #sky{opacity:0!important}
 .demo .vName{display:flex;align-items:center;gap:11px;font-size:var(--name);font-weight:580;letter-spacing:-.03em;color:var(--ink1);line-height:1.1}
 .demo .vName.long{font-size:calc(var(--name)*.78)}
 .demo .vName img{width:31px!important;height:21px!important;object-fit:cover;border:0!important;border-radius:3px!important;margin:0!important;flex:none}
-.demo .verdict strong{transform:none!important;border:0!important;outline:0!important;box-shadow:none!important;background:none!important;padding:0!important;font:560 var(--name) Archivo,Arial,sans-serif!important;letter-spacing:-.04em!important;color:var(--ink1)!important;font-variant-numeric:tabular-nums}
+.demo .verdict strong{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;padding:0!important;font:560 var(--name) Archivo,Arial,sans-serif!important;letter-spacing:-.04em!important;color:var(--ink1)!important;font-variant-numeric:tabular-nums}
 .demo .verdict.top strong{color:var(--gold)!important}
 .demo #app .takeaway{border:0!important;padding:11px 0 0!important;margin:0;background:none}
 .demo #app .takeaway .folio{display:none}
