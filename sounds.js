@@ -1,5 +1,5 @@
 (()=>{
-let rate=44100;const quarter=typeof window!=='undefined'&&window.PACE||700;
+let rate=44100;let quarter=typeof window!=='undefined'&&window.PACE||700;
 if(typeof window!=='undefined')window.ringQuarter=quarter;
 function render(mode,hits,action='ring',ends=false){
 const bright=mode==='alloy',ring=action==='ring';
@@ -45,11 +45,11 @@ return _2b;
 if(typeof window==='undefined'){module.exports=render;return}
 let arc=null,mode=new URLSearchParams(location.search).get('sounds')||'glide';
 const cache=new Map();
-function make(key,action,hits,ends){if(cache.has(key))return;rate=action==='seat'?22050:44100;const data=render(mode,hits,action,ends),buf=new AudioBuffer({length:data.length,numberOfChannels:1,sampleRate:rate});rate=44100;buf.copyToChannel(data,0);cache.set(key,buf)}
+function make(key,action,hits,ends){if(cache.has(key))return;if(action==='ring')quarter=window.ringQuarter||quarter;rate=action==='seat'?22050:44100;const data=render(mode,hits,action,ends),buf=new AudioBuffer({length:data.length,numberOfChannels:1,sampleRate:rate});rate=44100;buf.copyToChannel(data,0);cache.set(key,buf)}
 {let n=0;const next=()=>{if(n>5)return;const go=()=>{try{if(_11.on)make(mode+'seat'+n,'seat',[n],false)}catch(e){}n++;setTimeout(next,900)};window.requestIdleCallback?requestIdleCallback(go):go()};setTimeout(next,3500)}
 function play(action,hits=[],ends=false){
 const ctx=audio();if(!ctx||document.hidden)return;
-const key=mode+action+hits.map(Number).join(action==='ring'?'':'-')+(ends?'.':'');
+const key=mode+action+hits.map(Number).join(action==='ring'?'':'-')+(ends?'.':'')+(action==='ring'?'@'+window.ringQuarter:'');
 make(key,action,hits,ends);
 const src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=cache.get(key);
 src.connect(gain);gain.connect(_11.out);src.onended=()=>{src.disconnect();gain.disconnect()};
