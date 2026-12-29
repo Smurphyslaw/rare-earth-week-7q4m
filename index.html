@@ -1995,7 +1995,7 @@ const D0=WM.d0.split('-').map(Number),DATE=i=>{const d=new Date(D0[0],D0[1]-1,D0
 const _3t=i=>new Date(D0[0],D0[1]-1,D0[2]+i).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
 const _3u=_28.cards;
 const _3v=i=>'rare-earth:go:wm:'+DATE(i), PROF_LS='rare-earth:go:profile', TIER=[null,null,2,4,5], TIER_NAME={2:'blue',4:'orange',5:'gold'};
-for(let d=0;d<=TODAY_IDX;d++)try{const s=JSON.parse(localStorage.getItem(_3v(d)));if(s&&Array.isArray(s.answers)){const ok=[];for(const [i,a] of s.answers.entries()){if(a&&deck[d][i]&&a.q===deck[d][i].id)ok.push(a);else break}memory[d]=ok.slice(0,5)}}catch(e){}
+for(let d=0;d<=TODAY_IDX;d++)try{const s=JSON.parse(localStorage.getItem(_3v(d)));if(s&&Array.isArray(s.answers)){const dk=deck[d]||[],got=[...new Set(s.answers.map(a=>a&&dk.find(q=>q.id===a.q)).filter(Boolean))];if(got.length)dk.splice(0,dk.length,...got,...dk.filter(q=>!got.includes(q)));const ok=[];for(const [i,a] of s.answers.entries()){if(a&&deck[d][i]&&a.q===deck[d][i].id)ok.push(a);else break}memory[d]=ok.slice(0,5)}}catch(e){}
 function _3w(){let p=null;try{p=JSON.parse(localStorage.getItem(PROF_LS))}catch(e){}if(!p||typeof p!=='object'||!p.hist||!p.stamps)p={hist:{},stamps:{}};for(const k of ['gold','cards','seen'])if(!p[k]||typeof p[k]!=='object')p[k]={};return p}
 const _3x=q=>q.k.map(k=>Q[k]).find(c=>c.items||c.flags);
 function _3y(q){const c=_3x(q)||Q[q.k[0]],t=(c.text||'').toLowerCase();
